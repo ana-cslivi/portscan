@@ -37,10 +37,12 @@ def op_main():
             print("CIDR inválido.")
             return
     else: 
-        alvo = dominio(alvo)
+        ip = dominio(alvo)
         if alvo is None:
             print("Domínio ou IP inválido/não resolvido.")
             return
+        print(f"{alvo} resolvido para {ip}")
+        alvo = ip
 
     print("""Escolha o tipo de scan desejado:
     1.PING SWEEP
