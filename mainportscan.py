@@ -30,13 +30,13 @@ def op_main():
     eh_faixa = "/" in alvo
     if eh_faixa:
         try:
-            ipaddress.ip_network(alvo, strict=False)   # so valida
+            ipaddress.ip_network(alvo, strict=False)  
         except ValueError:
             print("CIDR inválido.")
             return
     else:
         ip = dominio(alvo)
-        if ip is None:                                  # (antes testava "alvo", que nunca e None)
+        if ip is None:                                
             print("Domínio ou IP inválido/não resolvido.")
             return
         print(f"{alvo} resolvido para {ip}")
@@ -58,10 +58,10 @@ def op_main():
     if escolha == 1:
         form_pingsweep(alvo)
         return
-    if escolha not in (2, 3, 4, 5):
+    if escolha > 5:
         print("Opção inválida. Digite um número de 1 a 5.")
         return
-    if eh_faixa:                                        # varrer portas de uma faixa misturaria os hosts
+    if eh_faixa:                 
         print("Faixa de rede só vale para o ping sweep.")
         return
 
@@ -79,9 +79,3 @@ def op_main():
             form_XMASscan(alvo, inicial, final)
         case 5:
             form_Uniao(alvo, inicial, final)
-
-
-try:
-    op_main()
-except (KeyboardInterrupt, EOFError):
-    print("\nOperação cancelada pelo usuário.")

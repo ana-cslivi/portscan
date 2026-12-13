@@ -35,29 +35,47 @@ def form_synscan(alvo, inicial, final):
     print(servicos_abertas)
 
 def form_udpscan(alvo, inicial, final):
+    udp_abertas = []
+    servicos_abertas = []
     print("======= UDP SCAN =======")
     gerar_udpscan = []
     print("-- Envio de pacotes em andamento... --")
     gerar_udpscan = analise_pacotesUDP(alvo, inicial, final)
     valor = inicial
     for item in gerar_udpscan:
-        if (item == 1): print(f"Porta {valor} = Aberta")
+        if (item == 1): 
+            print(f"Porta {valor} = Aberta")
+            udp_abertas.append(valor)
+            servicos_abertas.append(nome_servico(valor, "udp"))
         elif (item == 0): print(f"Porta {valor} = Fechada")
         elif (item == 2): print(f"Porta {valor} = Filtrada")
         elif (item == 3): print(f"Porta {valor} = Aberta/Filtrada") 
         valor = valor + 1
+    print("As portas abertas encontradas são:", end=" ")
+    print(udp_abertas, end= " ")
+    print("Servicos:", end=" ")
+    print(servicos_abertas)
 
 def form_XMASscan(alvo,inicial,final):
+    xmas_abertas = []
+    servicos_abertas = []
     print("======= XMAS SCAN =======")
     gerar_xmascan = []
     print("-- Envio de pacotes em andamento... --")
     gerar_xmascan = analise_pacotesXMAS(alvo, inicial, final)
     valor = inicial
     for item in gerar_xmascan:
-        if (item == 1): print(f"Porta {valor} = Aberta/Filtrada")
+        if (item == 1): 
+            print(f"Porta {valor} = Aberta/Filtrada")
+            xmas_abertas.append(valor)
+            servicos_abertas.append(nome_servico(valor, "tcp"))
         elif (item == 0): print(f"Porta {valor} = Fechada")
         elif (item == 2): print(f"Porta {valor} = Filtrada")
         valor = valor + 1
+    print("As portas abertas/filtradas encontradas são:", end=" ")
+    print(xmas_abertas, end= " ")
+    print("Servicos:", end=" ")
+    print(servicos_abertas)
 
 def toStringXMAS(atual):
     aux = None 
@@ -97,21 +115,19 @@ def form_Uniao(alvo,inicial,final):
         print(f"{item: ^8} {toStringSYN(gerar_synscan[i]): ^10} {toStringUDP(gerar_udpscan[i]): ^12} {toStringXMAS(gerar_xmascan[i]): ^10}")
 
 def faixa_local(alvo_cidr):
-    meu_ip = get_if_addr(conf.iface)
+    rede = ipaddress.ip_network(alvo_cidr, strict=False)
+    meu_ip = conf.route.route(str(rede[0]))[1] #conf.route.route retorna uma tupla com 3 informações
     minha_rede = ipaddress.ip_network(meu_ip + "/24", strict=False)
-    return ipaddress.ip_network(alvo_cidr, strict=False).subnet_of(minha_rede)
+    return rede.subnet_of(minha_rede)
 
 def form_pingsweep(alvo_cidr):
     ativos = set()
     print("=== Analisando alvo... ===")
 
-    if faixa_local(alvo_cidr):                  # rede local: so ARP (como o nmap)
+    if faixa_local(alvo_cidr): #se for true, faz apenas o ARP ping, que verifica se o dispositivo tá ativo na rede local         
         ativos.update(arp_ping(alvo_cidr))
-        rede = ipaddress.ip_network(alvo_cidr, strict=False)
-        meu_ip = conf.route.route(str(rede[0]))[1]
-        if ipaddress.ip_address(meu_ip) in rede:
-            ativos.add(meu_ip)                  # o nmap tambem lista a propria maquina
-    else:                                       # fora da rede local
+
+    else:                                       
         ativos.update(echo_ICMP(alvo_cidr))
         ativos.update(syn_ping(alvo_cidr))
         ativos.update(ack_ping(alvo_cidr))
@@ -120,7 +136,7 @@ def form_pingsweep(alvo_cidr):
     ativos = sorted(ativos, key=ipaddress.ip_address)
     if not ativos:
         print("Nenhum host ativo encontrado")
-        return
+        return;
     print("Hosts ativos encontrados:")
     for ip in ativos:
         print(ip)
