@@ -14,7 +14,7 @@ def echo_ICMP(cidr_alvo):
 
 
 def syn_ping(cidr_alvo):
-    pacoteSYN = IP(dst=cidr_alvo) / TCP(sport=RandShort(),flags = 'S')
+    pacoteSYN = IP(dst=cidr_alvo) / TCP(sport=RandShort(), dport=443, flags='S')
     ativos = []
     respondidos = []
     respondidos, nao_res = sr(pacoteSYN,timeout=2,verbose=0)
@@ -27,11 +27,11 @@ def syn_ping(cidr_alvo):
 
 def ack_ping(cidr_alvo):
     ativos = []
-    pacoteACK = IP(dst=cidr_alvo) / TCP(sport=RandShort(),flags = 'A')
+    pacoteACK = IP(dst=cidr_alvo) / TCP(sport=RandShort(), dport=80, flags='A')
     respondidos, nao_res = sr(pacoteACK,timeout=2,verbose=0)
     for enviado, recebido in respondidos:
         if(recebido.haslayer(TCP)):
-            if((recebido.getlayer(TCP).flags in (0x04, 0x14))): ativos.append(recebido.src)
+            if int(recebido[TCP].flags) & 0x04: ativos.append(recebido.src)  # RST
     
     return ativos
 

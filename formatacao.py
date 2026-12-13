@@ -97,17 +97,20 @@ def form_Uniao(alvo,inicial,final):
         print(f"{item: ^8} {toStringSYN(gerar_synscan[i]): ^10} {toStringUDP(gerar_udpscan[i]): ^12} {toStringXMAS(gerar_xmascan[i]): ^10}")
 
 def faixa_local(alvo_cidr):
-    meu_ip = ipaddress.ip_address(get_if_addr(conf.iface))
-    rede = ipaddress.ip_network(alvo_cidr, strict=False)
-    return rede
+    meu_ip = get_if_addr(conf.iface)
+    minha_rede = ipaddress.ip_network(meu_ip + "/24", strict=False)
+    return ipaddress.ip_network(alvo_cidr, strict=False).subnet_of(minha_rede)
 
 def form_pingsweep(alvo_cidr):
-    print("faixa_local:", faixa_local(alvo_cidr))
     ativos = set()
     print("=== Analisando alvo... ===")
 
-    if faixa_local(alvo_cidr):                  # rede do laboratório: só ARP
+    if faixa_local(alvo_cidr):                  # rede local: so ARP (como o nmap)
         ativos.update(arp_ping(alvo_cidr))
+        rede = ipaddress.ip_network(alvo_cidr, strict=False)
+        meu_ip = conf.route.route(str(rede[0]))[1]
+        if ipaddress.ip_address(meu_ip) in rede:
+            ativos.add(meu_ip)                  # o nmap tambem lista a propria maquina
     else:                                       # fora da rede local
         ativos.update(echo_ICMP(alvo_cidr))
         ativos.update(syn_ping(alvo_cidr))
@@ -121,4 +124,3 @@ def form_pingsweep(alvo_cidr):
     print("Hosts ativos encontrados:")
     for ip in ativos:
         print(ip)
-

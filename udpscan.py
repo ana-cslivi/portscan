@@ -22,7 +22,7 @@ def analise_pacotesUDP(alvo, inicial, final):
             icmp = recebido[ICMP]
             if icmp.type == 3 and icmp.code == 3 and recebido.src == enviado.dst:
                 result[posicao] = 0  # port unreachable vindo do proprio alvo: fechada
-            elif icmp.type == 3 and icmp.code in (1, 2, 3, 9, 10, 13):
+            elif icmp.type == 3 and icmp.code in (0, 1, 2, 9, 10, 13):
                 result[posicao] = 2  # bloqueada por firewall/roteador: filtrada
         elif recebido.haslayer(UDP):
             result[posicao] = 1  # resposta UDP: aberta
