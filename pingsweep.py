@@ -42,7 +42,7 @@ def udp_ping(cidr_alvo):
     respondidos, nao_res = sr(pacoteUDP,timeout=2,verbose=0)
     for enviado, recebido in respondidos:
         if(recebido.haslayer(ICMP)):
-            if(recebido.getlayer(ICMP).type == 3 and recebido.getlayer(ICMP).code ==3 and recebido.src == enviado.dst): ativos.append(recebido.src)
+            if(recebido.getlayer(ICMP).type == 3 and recebido.getlayer(ICMP).code ==3): ativos.append(recebido.src)
     return ativos
 
 def arp_ping(cidr_alvo):

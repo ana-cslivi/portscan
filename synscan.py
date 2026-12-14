@@ -15,9 +15,9 @@ def analise_pacotesSYN(alvo, inicial, final):
     result = [2] * (final - inicial + 1)  # comecam como filtradas
     respondidos = envia_pacotes(alvo, inicial, final)
     for enviado, recebido in respondidos:
-        posicao = enviado[TCP].dport - inicial 
+        posicao = enviado.getlayer(TCP).dport - inicial 
         if recebido.haslayer(ICMP):
-            continue  # ICMP de erro: continua filtrada
+            continue  # ICMP: continua filtrada
         elif recebido.haslayer(TCP):
             flags = int(recebido.getlayer(TCP).flags)
             if (flags & 0x12) == 0x12:   # SYN e ACK ligados: aberta

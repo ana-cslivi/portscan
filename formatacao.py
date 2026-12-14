@@ -115,9 +115,9 @@ def form_Uniao(alvo,inicial,final):
         print(f"{item: ^8} {toStringSYN(gerar_synscan[i]): ^10} {toStringUDP(gerar_udpscan[i]): ^12} {toStringXMAS(gerar_xmascan[i]): ^10}")
 
 def faixa_local(alvo_cidr):
-    rede = ipaddress.ip_network(alvo_cidr, strict=False)
-    meu_ip = conf.route.route(str(rede[0]))[1] #conf.route.route retorna uma tupla com 3 informações
+    meu_ip = conf.route.route(alvo_cidr)[1] #conf.route.route recebe  interface,ip de saída (meu ip),gateway
     minha_rede = ipaddress.ip_network(meu_ip + "/24", strict=False)
+    rede = ipaddress.ip_network(alvo_cidr, strict=False)
     return rede.subnet_of(minha_rede)
 
 def form_pingsweep(alvo_cidr):
@@ -126,7 +126,6 @@ def form_pingsweep(alvo_cidr):
 
     if faixa_local(alvo_cidr): #se for true, faz apenas o ARP ping, que verifica se o dispositivo tá ativo na rede local         
         ativos.update(arp_ping(alvo_cidr))
-
     else:                                       
         ativos.update(echo_ICMP(alvo_cidr))
         ativos.update(syn_ping(alvo_cidr))

@@ -2,7 +2,6 @@ import socket
 import ipaddress
 from formatacao import form_synscan, form_udpscan, form_XMASscan, form_Uniao, form_pingsweep
 
-
 def dominio(alvo):
     try:
         return socket.gethostbyname(alvo)
@@ -58,6 +57,7 @@ def op_main():
     if escolha == 1:
         form_pingsweep(alvo)
         return
+    
     if escolha > 5:
         print("Opção inválida. Digite um número de 1 a 5.")
         return
