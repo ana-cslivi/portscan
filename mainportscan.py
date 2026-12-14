@@ -1,6 +1,6 @@
 import socket
 import ipaddress
-from formatacao import form_synscan, form_udpscan, form_XMASscan, form_Uniao, form_pingsweep
+from formatacao import form_synscan, form_udpscan, form_XMASscan, form_Uniao, form_pingsweep, form_synpingsweep
 
 def dominio(alvo):
     try:
@@ -61,8 +61,8 @@ def op_main():
     if escolha > 5:
         print("Opção inválida. Digite um número de 1 a 5.")
         return
-    if eh_faixa:                 
-        print("Faixa de rede só vale para o ping sweep.")
+    if eh_faixa and escolha != 2:                 
+        print("Faixa de rede só vale para o SYN.")
         return
 
     portas = escolher_portas()
@@ -72,6 +72,8 @@ def op_main():
 
     match escolha:
         case 2:
+            if eh_faixa:
+                return form_synpingsweep(alvo,inicial,final)
             form_synscan(alvo, inicial, final)
         case 3:
             form_udpscan(alvo, inicial, final)
@@ -79,3 +81,5 @@ def op_main():
             form_XMASscan(alvo, inicial, final)
         case 5:
             form_Uniao(alvo, inicial, final)
+
+op_main()

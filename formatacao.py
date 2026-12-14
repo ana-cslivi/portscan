@@ -34,6 +34,23 @@ def form_synscan(alvo, inicial, final):
     print("Servicos:", end=" ")
     print(servicos_abertas)
 
+def form_synfaixa(alvo,inicial,final):
+    valor = 1
+    syn_abertas = []
+    servicos_abertas = []
+    gerar_synscan = []
+    gerar_synscan = analise_pacotesSYN(alvo, inicial, final)
+    for item in gerar_synscan:
+        if (item == 1): 
+            syn_abertas.append(valor)
+            servicos_abertas.append(nome_servico(valor,"tcp"))
+        valor = valor + 1
+    print("As portas abertas encontradas são:", end=" ")
+    print(syn_abertas, end= " ")
+    print("Servicos:", end=" ")
+    print(servicos_abertas)
+
+
 def form_udpscan(alvo, inicial, final):
     udp_abertas = []
     servicos_abertas = []
@@ -139,3 +156,15 @@ def form_pingsweep(alvo_cidr):
     print("Hosts ativos encontrados:")
     for ip in ativos:
         print(ip)
+    
+    return ativos
+
+def form_synpingsweep(alvo_cidr,inicial,final):
+    ips_ativos = []
+    result_SYN = []
+    ips_ativos = form_pingsweep(alvo_cidr)
+    print("======= SYN SCAN =======")
+    for ip in ips_ativos:
+        print(f"{ip}:")
+        result_SYN = form_synfaixa(ip,inicial,final)
+    
