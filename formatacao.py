@@ -16,7 +16,6 @@ def form_synscan(alvo, inicial, final):
     syn_abertas = []
     servicos_abertas = []
     print("======= SYN SCAN =======")
-    gerar_synscan = []
     print("-- Envio de pacotes em andamento... --")
     gerar_synscan = analise_pacotesSYN(alvo, inicial, final)
     valor = inicial
@@ -38,7 +37,6 @@ def form_synfaixa(alvo,inicial,final):
     valor = 1
     syn_abertas = []
     servicos_abertas = []
-    gerar_synscan = []
     gerar_synscan = analise_pacotesSYN(alvo, inicial, final)
     for item in gerar_synscan:
         if (item == 1): 
@@ -55,7 +53,6 @@ def form_udpscan(alvo, inicial, final):
     udp_abertas = []
     servicos_abertas = []
     print("======= UDP SCAN =======")
-    gerar_udpscan = []
     print("-- Envio de pacotes em andamento... --")
     gerar_udpscan = analise_pacotesUDP(alvo, inicial, final)
     valor = inicial
@@ -77,7 +74,6 @@ def form_XMASscan(alvo,inicial,final):
     xmas_abertas = []
     servicos_abertas = []
     print("======= XMAS SCAN =======")
-    gerar_xmascan = []
     print("-- Envio de pacotes em andamento... --")
     gerar_xmascan = analise_pacotesXMAS(alvo, inicial, final)
     valor = inicial
@@ -118,9 +114,6 @@ def toStringSYN(atual):
     return aux 
 
 def form_Uniao(alvo,inicial,final):
-    gerar_synscan = []
-    gerar_udpscan = []
-    gerar_xmascan = []
     print("=== SYN, UDP E XMAS SCAN ===")
     print("-- Envio de pacotes em andamento... --")
     gerar_synscan = analise_pacotesSYN(alvo,inicial,final)
@@ -129,7 +122,10 @@ def form_Uniao(alvo,inicial,final):
     print(f"{'Porta':^8}{'SYN':^10}{'UDP':^12}{'XMAS':^10}")
     for item in range(inicial,final+1):
         i = item - inicial
-        print(f"{item: ^8} {toStringSYN(gerar_synscan[i]): ^10} {toStringUDP(gerar_udpscan[i]): ^12} {toStringXMAS(gerar_xmascan[i]): ^10}")
+        syn = toStringSYN(gerar_synscan[i])
+        udp = toStringUDP(gerar_udpscan[i])
+        xmas = toStringXMAS(gerar_xmascan[i])
+        print(f"{item: ^8} {syn: ^10} {udp: ^12} {xmas: ^10}")
 
 def faixa_local(alvo_cidr):
     meu_ip = conf.route.route(alvo_cidr)[1] #conf.route.route recebe  interface,ip de saída (meu ip),gateway
@@ -160,11 +156,9 @@ def form_pingsweep(alvo_cidr):
     return ativos
 
 def form_synpingsweep(alvo_cidr,inicial,final):
-    ips_ativos = []
-    result_SYN = []
     ips_ativos = form_pingsweep(alvo_cidr)
     print("======= SYN SCAN =======")
     for ip in ips_ativos:
         print(f"{ip}:")
-        result_SYN = form_synfaixa(ip,inicial,final)
+        form_synfaixa(ip,inicial,final)
     

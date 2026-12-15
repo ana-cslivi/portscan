@@ -58,7 +58,7 @@ def op_main():
         form_pingsweep(alvo)
         return
     
-    if escolha > 5:
+    if escolha > 5 and escolha > 0:
         print("Opção inválida. Digite um número de 1 a 5.")
         return
     if eh_faixa and escolha != 2:                 

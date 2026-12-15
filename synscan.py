@@ -19,10 +19,10 @@ def analise_pacotesSYN(alvo, inicial, final):
         if recebido.haslayer(ICMP):
             continue  # ICMP: continua filtrada
         elif recebido.haslayer(TCP):
-            flags = int(recebido.getlayer(TCP).flags)
-            if (flags & 0x12) == 0x12:   # SYN e ACK ligados: aberta
+            flags = str(recebido.getlayer(TCP).flags)
+            if "S" in flags and "A" in flags:   # SYN e ACK ligados: aberta
                 result[posicao] = 1
-            elif flags & 0x04:           # RST ligado: fechada
+            elif "R" in flags:           # RST ligado: fechada
                 result[posicao] = 0
             else:
                 result[posicao] = 3      # resposta TCP inesperada

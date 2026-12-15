@@ -17,7 +17,7 @@ def analise_pacotesUDP(alvo, inicial, final):
     for enviado, recebido in respondidos:
         posicao = enviado[UDP].dport - inicial  
         if recebido.haslayer(ICMP):
-            icmp = recebido[ICMP]
+            icmp = recebido.getlayer(ICMP)
             if icmp.type == 3 and icmp.code == 3:
                 result[posicao] = 0  # port unreachable vindo do proprio alvo: fechada
             elif icmp.type == 3 and icmp.code in (0, 1, 2, 9, 10, 13):

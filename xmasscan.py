@@ -18,9 +18,10 @@ def analise_pacotesXMAS(alvo, inicial, final):
         posicao = enviado.getlayer(TCP).dport - inicial 
         if recebido.haslayer(ICMP):
             icmp = recebido.getlayer(ICMP)
-            if icmp.type == 3 and icmp.code in (0, 1, 2, 9, 10, 13):
+            if icmp.type == 3 and icmp.code in (0, 1, 2, 3, 9, 10, 13):
                 result[posicao] = 2  # filtrada
         elif recebido.haslayer(TCP):
-            if int(recebido.getlayer(TCP).flags) & 0x04:  # bit RST ligado
+            flags = int(recebido.getlayer(TCP).flags)
+            if "R" in flags:  # bit RST ligado
                 result[posicao] = 0  # fechada
     return result
