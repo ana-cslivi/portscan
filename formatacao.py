@@ -4,7 +4,7 @@ from xmasscan import analise_pacotesXMAS
 from pingsweep import echo_ICMP, syn_ping, ack_ping, udp_ping, arp_ping
 import socket
 import ipaddress
-from scapy.all import conf, get_if_addr
+from scapy.all import conf
 
 def nome_servico(porta, protocolo):
     try:
@@ -128,7 +128,7 @@ def form_Uniao(alvo,inicial,final):
         print(f"{item: ^8} {syn: ^10} {udp: ^12} {xmas: ^10}")
 
 def faixa_local(alvo_cidr):
-    meu_ip = conf.route.route(alvo_cidr)[1] #conf.route.route recebe  interface,ip de saída (meu ip),gateway
+    meu_ip = conf.route.route(alvo_cidr)[1]
     minha_rede = ipaddress.ip_network(meu_ip + "/24", strict=False)
     rede = ipaddress.ip_network(alvo_cidr, strict=False)
     return rede.subnet_of(minha_rede)
@@ -137,7 +137,7 @@ def form_pingsweep(alvo_cidr):
     ativos = set()
     print("=== Analisando alvo... ===")
 
-    if faixa_local(alvo_cidr): #se for true, faz apenas o ARP ping, que verifica se o dispositivo tá ativo na rede local         
+    if faixa_local(alvo_cidr):       
         ativos.update(arp_ping(alvo_cidr))
     else:                                       
         ativos.update(echo_ICMP(alvo_cidr))

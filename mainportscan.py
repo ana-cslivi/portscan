@@ -5,7 +5,7 @@ from formatacao import form_synscan, form_udpscan, form_XMASscan, form_Uniao, fo
 def dominio(alvo):
     try:
         return socket.gethostbyname(alvo)
-    except (socket.gaierror, UnicodeError):
+    except (socket.gaierror):
         return None
 
 def escolher_portas():
@@ -40,7 +40,7 @@ def op_main():
             return
         print(f"{alvo} resolvido para {ip}")
         alvo = ip
-
+ 
     print("""Escolha o tipo de scan desejado:
     1.PING SWEEP
     2.SYN SCAN
