@@ -29,12 +29,11 @@ def form_synscan(alvo, inicial, final):
         elif (item == 3): print(f"Porta {valor} = Resposta inesperada")   
         valor = valor + 1
     print("As portas abertas encontradas são:", end=" ")
-    print(syn_abertas, end= " ")
-    print("Servicos:", end=" ")
-    print(servicos_abertas)
+    for item in syn_abertas:
+        print(f"{syn_abertas} = {servicos_abertas}")
 
 def form_synfaixa(alvo,inicial,final):
-    valor = 1
+    valor = inicial
     syn_abertas = []
     servicos_abertas = []
     gerar_synscan = analise_pacotesSYN(alvo, inicial, final)
@@ -63,7 +62,7 @@ def form_udpscan(alvo, inicial, final):
             servicos_abertas.append(nome_servico(valor, "udp"))
         elif (item == 0): print(f"Porta {valor} = Fechada")
         elif (item == 2): print(f"Porta {valor} = Filtrada")
-        elif (item == 3): print(f"Porta {valor} = Aberta/Filtrada") 
+        elif (item == 3): print(f"Porta {valor} = Aberta/Filtrada; Servico: {nome_servico(valor,"udp")}") 
         valor = valor + 1
     print("As portas abertas encontradas são:", end=" ")
     print(udp_abertas, end= " ")
@@ -79,16 +78,11 @@ def form_XMASscan(alvo,inicial,final):
     valor = inicial
     for item in gerar_xmascan:
         if (item == 1): 
-            print(f"Porta {valor} = Aberta/Filtrada")
-            xmas_abertas.append(valor)
-            servicos_abertas.append(nome_servico(valor, "tcp"))
+            print(f"Porta {valor} = Aberta/Filtrada; Servico: {nome_servico(valor,"tcp")}")
         elif (item == 0): print(f"Porta {valor} = Fechada")
         elif (item == 2): print(f"Porta {valor} = Filtrada")
         valor = valor + 1
-    print("As portas abertas/filtradas encontradas são:", end=" ")
-    print(xmas_abertas, end= " ")
-    print("Servicos:", end=" ")
-    print(servicos_abertas)
+
 
 def toStringXMAS(atual):
     aux = None 
@@ -124,10 +118,10 @@ def form_Uniao(alvo,inicial,final):
         i = item - inicial
         syn = toStringSYN(gerar_synscan[i])
         udp = toStringUDP(gerar_udpscan[i])
-        xmas = toStringXMAS(gerar_xmascan[i])
+        xmas = toString XMAS(gerar_xmascan[i])
         print(f"{item: ^8} {syn: ^10} {udp: ^12} {xmas: ^10}")
 
-def faixa_local(alvo_cidr):
+def faixa_local(alvo_cidr): #192.168.3.15 -> 192.168.3.0/24
     meu_ip = conf.route.route(alvo_cidr)[1]
     minha_rede = ipaddress.ip_network(meu_ip + "/24", strict=False)
     rede = ipaddress.ip_network(alvo_cidr, strict=False)
